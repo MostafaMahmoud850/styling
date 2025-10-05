@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burger Menu with Sidebar</title>
+    <style>
+      /* Reset */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Burger menu */
+      .burger-menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 20px;
+        cursor: pointer;
+        z-index: 1001;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+      }
+      .burger-menu span {
+        display: block;
+        height: 4px;
+        width: 100%;
+        background-color: #333;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+      .burger-menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .burger-menu.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .burger-menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px; /* hidden by default */
+        width: 250px;
+        height: 100%;
+        background-color: #222;
+        color: #fff;
+        transition: left 0.3s ease;
+        padding-top: 60px;
+        z-index: 1000;
+      }
+      .sidebar.active {
+        left: 0; /* visible when active */
+      }
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+      }
+      .sidebar ul li {
+        margin: 20px;
+      }
+      .sidebar ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Burger Menu -->
+    <div class="burger-menu" onclick="toggleMenu(this)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <ul>
+        <li><a href="#">🏠 Home</a></li>
+        <li><a href="#">ℹ️ About</a></li>
+        <li><a href="#">💼 Services</a></li>
+        <li><a href="#">📞 Contact</a></li>
+      </ul>
+    </div>
+    <h1 style="text-align: center; margin-top: 100px">
+      Welcome to the Burger Menu Example
+    </h1>
+    <h2>hello</h2>
+    <button style="display: block; margin: 20px auto" onclick="hello()">
+      Click Here
+    </button>
+    <div
+      style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin: 20px auto;
+      "
+      id="container"
+    ></div>
+    </div>
+    <script>
+      function hello() {
+        let heading = document.querySelector("h2");
+        if (heading.innerHTML === "hello") {
+          heading.innerHTML = "Goodbye";
+        } else {
+          heading.innerHTML = "hello";
+        }
+      }
+      function toggleMenu(menu) {
+        menu.classList.toggle("active");
+        document.querySelector(".sidebar").classList.toggle("active");
+      }
+      let output = "";
+      for (let i = 0; i <= 30; i++) {
+        output += `<h3>10 * ${i} = ${10 * i}</h3>`;
+      }
+      document.getElementById("container").innerHTML = output;
+    </script>
+
+  </body>
+</html>
